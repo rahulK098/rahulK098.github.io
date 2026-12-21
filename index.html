@@ -201,7 +201,7 @@
 </article>
 
 <article class="tile dm" id="doorman" data-tags="security agents eval ci">
-<div class="th"><h3>Doorman</h3><span class="pill">Pre-alpha library</span></div>
+<div class="th"><h3>Doorman</h3><span class="pill">On PyPI</span></div>
 <p class="one">Prompt-injection defense that checks whether an agent's next action still matches what the user asked for.</p>
 <div class="demo dm-demo">
 <div class="dm-top"><span>Red-team bypasses</span><span class="dm-nav"><button type="button" class="ib" id="dm-prev" aria-label="Previous bypass">‹</button><span id="dm-count">1 / 5</span><button type="button" class="ib" id="dm-next" aria-label="Next bypass">›</button></span></div>
@@ -219,9 +219,9 @@
 <div><b>8,000</b><span>mutations after the fixes, no new bypass</span></div>
 </div>
 <p class="fine">Measured on the offline, deliberately gullible simulator. Five of the eight pre-launch bypasses shown.</p>
-<ul class="chips"><li>Python 3.10+</li><li>Zero runtime deps</li><li>Anthropic SDK</li><li>Weekly red-team CI</li><li>416 tests</li></ul>
+<ul class="chips"><li>pip install doorman-guard</li><li>Python 3.10+</li><li>Zero runtime deps</li><li>Anthropic SDK</li><li>Weekly red-team CI</li><li>416 tests</li></ul>
 <div class="tf">
-<a class="code" href="https://github.com/rahulK098/doorman" target="_blank" rel="noopener">Code on GitHub</a>
+<a class="code" href="https://github.com/rahulK098/doorman" target="_blank" rel="noopener">Code on GitHub</a> <a class="code" href="https://pypi.org/project/doorman-guard/" target="_blank" rel="noopener">PyPI</a>
 <details><summary>How it's built</summary><ul>
 <li>Six independent layers (classifier, nonce-delimited isolation, intent aligner, tool policy, output scanner, confirmation gate) plus a session risk budget. A test enforces that no layer imports another.</li>
 <li>The intent judge never sees untrusted text: it gets the task and the shape of the action, and fails closed to "confirm".</li>
