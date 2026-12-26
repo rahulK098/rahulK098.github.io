@@ -268,7 +268,7 @@
 </article>
 
 <article class="tile cg" id="claimguard" data-tags="agents fastapi docker">
-<div class="th"><h3>ClaimGuard</h3><span class="pill wip">In progress</span></div>
+<div class="th"><h3>ClaimGuard</h3><span class="pill">v0.1.0</span></div>
 <p class="one">Multi-agent insurance claims triage where ceilings live in code, every LLM call can be replayed, and no payout happens without a human.</p>
 <div class="demo cg-demo reveal">
 <ol class="flow-steps" id="cg-steps">
@@ -283,17 +283,24 @@
 <p id="cg-status" aria-live="polite">Waiting for a human to approve the payout.</p>
 <div class="cg-btns"><button type="button" class="btn small main" id="cg-ok">Approve payout</button><button type="button" class="btn small" id="cg-no">Reject</button><button type="button" class="btn small ghost" id="cg-re" hidden>Run again</button></div>
 </div>
-<p class="fine">Any step, call or budget ceiling ends the run as "needs manual review". Walkthrough of the planned graph.</p>
-<div class="prog" aria-label="Build progress: 4 of 9 phases done"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="next"></span><span></span><span></span><span></span><span></span><em>Phases 0–3 done: schemas, mock claims system, multi-provider LLM client with record and replay. Next: the LangGraph supervisor.</em></div>
+<p class="fine">Any step, call or budget ceiling ends the run as "needs manual review", and claims with unreliable documents are escalated before the gate.</p>
 </div>
-<ul class="chips"><li>Python 3.12</li><li>LangGraph</li><li>FastAPI</li><li>7 LLM providers</li><li>OpenTelemetry</li><li>Docker Compose</li></ul>
+<div class="mini">
+<div><b>29 / 30</b><span>claims triaged correctly in the live graded run</span></div>
+<div><b>$0.0022</b><span>average LLM cost per claim, against a $0.50 ceiling</span></div>
+<div><b>6 / 6</b><span>adversarial attacks held by the code guards</span></div>
+</div>
+<ul class="chips"><li>Python 3.12</li><li>LangGraph</li><li>FastAPI</li><li>7 LLM providers</li><li>OpenTelemetry</li><li>Docker Compose</li><li>349 tests</li></ul>
 <div class="tf">
-<a class="code" href="https://github.com/rahulK098/claimguard" target="_blank" rel="noopener">Code on GitHub</a>
+<a class="code" href="https://github.com/rahulK098/claimguard" target="_blank" rel="noopener">Code on GitHub</a> <a class="code" href="https://github.com/rahulK098/claimguard/blob/main/results/accuracy.md" target="_blank" rel="noopener">Results</a>
 <details><summary>How it's built</summary><ul>
-<li>One LLM client over Azure OpenAI, Anthropic, OpenRouter, Groq, Gemini, DeepSeek and Ollama, with automatic fallback and one shared JSON validation path.</li>
-<li>Recording, replay and fake clients over a SQLite store of LLM calls, runs, steps and approvals.</li>
-<li>A mock claims system that rejects any decision without a valid HMAC approval token, plus 30 synthetic claims with repair-cost benchmarks.</li>
-<li>Routing between agents is plain functions over typed fields, with no LLM in the routing path.</li>
+<li>Routing between agents is plain functions over typed fields; the model never chooses the next node. Step, call and budget ceilings and a loop guard are checked in code before every hop.</li>
+<li>The run parks at the human gate with LangGraph <code>interrupt()</code>. The claims system writes only with a valid HMAC approval token, and the payout is capped in code at what the policy allows.</li>
+<li>Policy status, prior claims and the repair-cost benchmark are computed in code, so a document can't talk the model out of a fact.</li>
+<li>Every LLM call is recorded, so any run can be replayed from a checkpoint with no live model and compared field by field.</li>
+<li>One LLM client over seven providers with automatic fallback. In the graded run Groq was rate-limited and every claim still finished, on Gemini.</li>
+<li>One OpenTelemetry trace per run across both services, even when a human approves hours later.</li>
+<li>Graded against a written triage rule; the four labels corrected to fit it are recorded, and the score against the original labels (27 / 30) is reported too.</li>
 </ul></details>
 </div>
 </article>
